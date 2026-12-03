@@ -1,0 +1,20 @@
+class Solution {
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> res = new ArrayList<>();
+    subset(nums,0,res,new ArrayList<>());
+    return res;
+    }
+
+    public void subset(int nums[],int index,List<List<Integer>> res,List<Integer> ds){
+        res.add(new ArrayList<>(ds));
+        for(int i=index; i<nums.length; i++){
+            if( i!=index && nums[i]==nums[i-1]){
+                continue;
+            }
+            ds.add(nums[i]);
+            subset(nums,i+1,res,ds);
+            ds.remove(ds.size()-1);
+        }
+    }
+}
